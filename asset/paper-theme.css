@@ -1,0 +1,182 @@
+/* Radix Colors: Slate and Iris in sRGB. This stylesheet is for the project homepage. */
+:root {
+  color-scheme: light;
+  --paper: #f9f9fb;
+  --surface: #fff;
+  --surface-subtle: #f0f0f3;
+  --ink: #1c2024;
+  --muted: #60646c;
+  --line: #e0e1e6;
+  --control-line: #cdced6;
+  --accent: #5b5bd6;
+  --accent-strong: #5151cd;
+  --accent-text: #5753c6;
+  --accent-ink: #272962;
+  --accent-soft: #f0f1fe;
+  --accent-hover: #e6e7ff;
+  --accent-selected: #dadcff;
+  --accent-line: #b8baf8;
+  --viewer-background: #13131e;
+  --viewer-surface: #171625;
+  --viewer-glow: #202248;
+  --viewer-line: #3d3e82;
+  --viewer-ink: #e0dffe;
+  --viewer-accent: #b1a9ff;
+  --viewer-update: #ffd09d;
+  --viewer-overlay: color-mix(in srgb, var(--viewer-background) 88%, transparent);
+  --dialog-backdrop: color-mix(in srgb, var(--viewer-background) 72%, transparent);
+  --shadow: color-mix(in srgb, var(--accent-ink) 12%, transparent);
+  accent-color: var(--accent);
+}
+
+::selection { background: var(--accent-selected); color: var(--accent-ink); }
+
+.paper-nav.is-scrolled { background: color-mix(in srgb, var(--paper) 94%, transparent); }
+.hero-scroll { color: var(--accent-text); }
+.chapter-number span, .intro-prose p { color: var(--muted); }
+.paper-overline { color: var(--accent-text); }
+.chapter-number::after { background: linear-gradient(90deg, var(--accent-line), var(--line)); }
+
+.paper-hero {
+  background: radial-gradient(ellipse at 73% 42%, var(--accent-hover), transparent 64%);
+}
+.hero-world-orbit, .hero-world-orbit::after { border-color: var(--accent-line); }
+.hero-world-button::before { background: var(--shadow); }
+.hero-world-caption { color: var(--muted); }
+.hero-live-dot { background: var(--accent); }
+.planet-gallery .planet-orb { box-shadow: 0 7px 13px var(--shadow); }
+.planet-gallery .scene-card:hover .planet-orb { box-shadow: 0 7px 16px color-mix(in srgb, var(--accent-ink) 25%, transparent); }
+
+.scene-cinema-dialog, #image-dialog { background: var(--surface); border-color: var(--control-line); }
+.scene-cinema-dialog::backdrop, #image-dialog::backdrop { background: var(--dialog-backdrop); }
+.scene-view-toolbar, :fullscreen .film-controls { background: var(--surface-subtle); }
+.scene-cinema-body:fullscreen :is(.cinema-dialog-heading, .scene-view-toolbar) { background: var(--surface); }
+.scene-variant-controls button[aria-pressed="true"],
+.memory-round-toolbar button[aria-pressed="true"] {
+  border-color: var(--accent-line);
+  background: var(--accent-selected);
+  color: var(--accent-ink);
+}
+.cinema-dialog-heading button, .film-controls button, .world-scene-arrow,
+.scene-variant-controls button, .memory-round-toolbar button {
+  border-color: var(--control-line);
+  background: var(--surface);
+}
+.cinema-dialog-heading button:hover, .film-controls button:hover:enabled, .world-scene-arrow:hover:enabled,
+.scene-variant-controls button:hover:not([aria-pressed="true"]),
+.memory-round-toolbar button:hover:not([aria-pressed="true"]) {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+.scene-source-link { color: var(--accent-text); }
+.scene-split-layout, .scene-cinema-body:fullscreen, #world-stage,
+.scene-video-panel, .scene-video-panel #world-video { background: var(--viewer-background); }
+.scene-spatial-panel { border-color: var(--viewer-line); }
+.scene-input-bar, .scene-viewpoint-bar { background: var(--surface-subtle); border-color: var(--line); color: var(--muted); }
+#world-input-label { color: var(--muted); }
+#world-inputs { scrollbar-color: var(--control-line) transparent; }
+#world-inputs button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-selected); }
+#world-viewpoints button { color: var(--accent-ink); border-color: var(--control-line); background: var(--surface); }
+#world-viewpoints button:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+#world-viewpoints button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+#world-panorama-view:focus-visible { outline-color: var(--viewer-accent); }
+#world-panorama-help, #world-stage-label, #world-inputs span, .world-loading {
+  color: var(--viewer-ink);
+  background: var(--viewer-overlay);
+}
+#world-stage-label { border-color: var(--viewer-line); }
+#world-gesture, .pano-legend { color: var(--viewer-accent); }
+.panorama-marker-leaders line { stroke: var(--viewer-accent); }
+.panorama-pin {
+  border-color: var(--viewer-accent);
+  background: var(--viewer-glow);
+  color: var(--viewer-ink);
+  box-shadow: 0 2px 9px var(--dialog-backdrop);
+}
+.panorama-pin:hover, .panorama-pin[aria-pressed="true"] {
+  background: var(--viewer-accent);
+  color: var(--viewer-background);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--viewer-accent) 25%, transparent);
+}
+
+.memory-rounds {
+  --memory-background: var(--viewer-background);
+  --memory-line: var(--viewer-line);
+  --memory-muted: var(--viewer-ink);
+  --memory-ink: var(--viewer-ink);
+}
+.memory-round-toolbar button:focus-visible { outline-color: var(--accent); }
+.memory-round-viewport canvas:focus-visible, #memory-round-reset:focus-visible { outline-color: var(--viewer-accent); }
+.memory-round-viewport { background: radial-gradient(ellipse at 50% 43%, var(--viewer-glow), var(--viewer-background) 74%); }
+.memory-round-panorama, .memory-round-arrival { background: var(--viewer-surface); }
+.memory-round-arrival { border-color: var(--viewer-accent); box-shadow: 0 3px 9px var(--dialog-backdrop); }
+#memory-round-loading { background: var(--viewer-overlay); }
+#memory-round-reset { border-color: var(--viewer-accent); background: var(--viewer-surface); }
+.memory-round-gesture { background: linear-gradient(transparent, var(--viewer-overlay)); }
+.memory-round-pin { border-color: var(--viewer-accent); background: var(--viewer-accent); color: var(--viewer-background); }
+.memory-round-pin[data-kind="updated"] { border-color: var(--viewer-update); background: var(--viewer-update); }
+
+.how-it-works { --how-green: var(--accent); }
+.how-tabs button { border-top-color: var(--control-line); }
+.how-tabs button > span, .how-tabs small, .how-panel-heading > div > span,
+.how-caption p, .how-block-label span, .how-stage-description, .how-initial-preview figcaption,
+.how-micro-note, .how-model small, .how-memory-detail { color: var(--muted); }
+.how-tabs button[aria-selected="true"] strong, .how-initial-stage h5, .how-memory-label,
+.how-block-label strong, .how-model strong { color: var(--accent-ink); }
+.how-tabs button[aria-selected="true"] > span, .how-panel-heading > span,
+.how-edit-trajectory, .how-photo-ellipsis, .how-model-icon { color: var(--accent-text); }
+.how-panel { border-color: var(--line); background: var(--surface); box-shadow: 0 18px 50px var(--shadow); }
+.how-panel-heading, .how-memory-label { border-color: var(--line); }
+.how-panel-heading > span, .how-model-icon { border-color: var(--accent-line); background: var(--accent-soft); }
+.how-demo { background: radial-gradient(ellipse at 72% 40%, var(--accent-soft), transparent 75%); }
+.how-demo[data-step="0"] { --how-arrow: var(--accent); }
+.how-photo, .how-initial-stage { border-color: var(--line); background: var(--surface); }
+.how-photo { box-shadow: 0 5px 10px var(--shadow); }
+.how-photo > span, .how-before-badge, .how-after-badge, .how-scene-badge, .how-video-status {
+  background: var(--viewer-overlay);
+  color: var(--viewer-ink);
+}
+.how-model { background: var(--surface-subtle); border-color: var(--line); }
+.is-reconstructing .how-model-reconstruction, .is-generating .how-model-generation,
+[data-phase="input"] .how-initial-input, [data-phase="reconstruction"] .how-initial-reconstruction,
+[data-phase="rendering"] .how-initial-rendering, [data-phase="generation"] .how-initial-generation {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-hover);
+}
+.how-pano, .how-revision-pair { background: var(--surface-subtle); border-color: var(--control-line); }
+.how-expanded-memory .is-new { border-color: var(--accent); }
+.how-pano figcaption, .how-pair-label { background: linear-gradient(transparent, var(--viewer-overlay)); color: var(--viewer-ink); }
+.how-revision-pair::after { background: var(--viewer-accent); box-shadow: 0 0 12px var(--viewer-accent); }
+.how-scene-frame, .how-initial-photos img, .how-initial-preview img,
+.how-initial-rendering .how-initial-preview img { background: var(--viewer-background); border-color: var(--line); }
+.how-connector path, .how-loop path { stroke: var(--accent-line); }
+.how-connector circle { fill: var(--accent); }
+.how-posed-photos span { color: var(--accent-text); background: var(--accent-soft); }
+.how-caption { background: var(--surface-subtle); border-color: var(--line); }
+.how-caption button, .how-loop button { color: var(--accent-text); border-color: var(--accent-line); background: var(--surface); }
+.how-caption button:hover, .how-loop button:hover { background: var(--accent-hover); }
+
+.table1-panel {
+  --table1-green: var(--accent);
+  --table1-line: var(--line);
+  --table1-muted: var(--muted);
+  background: var(--surface);
+}
+.table1-toolbar { background: var(--surface-subtle); }
+.table1-tabs button, #table1-reset, #table1-camera {
+  background-color: var(--surface);
+  border-color: var(--control-line);
+  color: var(--ink);
+}
+#table1-camera {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2360646c' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+.table1-tabs button:hover, #table1-reset:hover, #table1-camera:hover { background-color: var(--accent-soft); }
+.table1-tabs button[aria-selected="true"], .table1-tabs button[aria-selected="true"]:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-selected);
+  color: var(--accent-ink);
+}
+.table1-grid figcaption { background: var(--surface-subtle); border-color: var(--line); color: var(--ink); }
+.table1-grid .table1-ours figcaption { background: var(--accent-soft); color: var(--accent-ink); }

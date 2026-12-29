@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:05.404
+GenFusion360 turns photos into 3D scenes you can keep updating.
+
+00:00:06.070 --> 00:00:09.412
+First, we reconstruct the scene from perspective photos.
+
+00:00:09.640 --> 00:00:12.290
+This geometry guides panorama generation.
+
+00:00:12.420 --> 00:00:15.790
+We store these panoramas as memory and rebuild the room.
+
+00:00:16.070 --> 00:00:19.832
+New photos correct earlier predictions and reveal the hallway.
+
+00:00:20.120 --> 00:00:23.648
+More photos extend the same memory into the living room.
+
+00:00:25.050 --> 00:00:28.660
+A perspective view looks one way. A panorama sees in every direction.
+
+00:00:28.790 --> 00:00:31.530
+Changing position reveals surfaces hidden from view.
+
+00:00:31.660 --> 00:00:36.970
+At every token budget we tested, panoramas give higher PSNR than perspective views.
+
+00:00:37.100 --> 00:00:39.112
+Our pipeline has two components.
+
+00:00:39.560 --> 00:00:43.110
+Any-to-any diffusion generates or revises multiple views together.
+
+00:00:43.240 --> 00:00:46.900
+Both inputs and outputs can mix perspective views and panoramas.
+
+00:00:47.030 --> 00:00:52.600
+We trained a Global 3DGS head to lift perspective images or panoramas into 3D.
+
+00:00:52.730 --> 00:00:55.890
+Our backbone uses rays and depth to build a shared point cloud.
+
+00:00:56.020 --> 00:00:58.660
+Shared anchors pool features from overlapping views.
+
+00:00:58.790 --> 00:01:02.700
+Each anchor attends to sixteen neighbors and predicts four Gaussians.
+
+00:01:02.830 --> 00:01:06.940
+Together, these Gaussians form one scene we can explore from any angle.
+
+00:01:07.070 --> 00:01:11.987
+We lead both benchmarks in surface recall with three, six, and nine input views.
+
+00:01:13.100 --> 00:01:17.044
+We also compare against three panoramic video generation models.
+
+00:01:17.240 --> 00:01:19.689
+We test consistency across viewpoints.
+
+00:01:19.910 --> 00:01:25.195
+The same Global 3DGS head reconstructs each scene from five panoramas.
+
+00:01:25.850 --> 00:01:29.615
+We render along the same path. Watch the corners and door frames.
+
+00:01:30.910 --> 00:01:33.468
+Can new photos correct earlier predictions?
+
+00:01:33.630 --> 00:01:37.030
+Each round, four new photos update the same two panoramas.
+
+00:01:37.160 --> 00:01:40.910
+After three rounds, PSNR rises in all twenty scenes.
+
+00:01:41.040 --> 00:01:43.513
+One scene. A memory that evolves.

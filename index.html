@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f9fb">
+  <meta name="description" content="GenFusion360 generates and revises explorable 3D scenes through an evolving panoramic memory. Explore scene renderings, observation updates, and edits from our experiments.">
+  <title>GenFusion360 — Imagine a World with an Evolving Panoramic Memory</title>
+  <link rel="canonical" href="https://sibo2rr.github.io/GenFusion360/">
+  <meta name="author" content="Sibo Wu, Binbin Huang, Shenhan Qian, Huachen Gao, Anpei Chen">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="asset/genfusion360-icon.svg?v=iris">
+  <link rel="stylesheet" href="asset/style.css">
+  <link rel="stylesheet" href="asset/sparse-worlds.css">
+  <link rel="stylesheet" href="asset/paper-layout.css?v=hero-pdf">
+  <link rel="stylesheet" href="asset/scene-cinema.css?v=shared-viewpoint-row">
+  <link rel="stylesheet" href="asset/hero-worlds.css?v=model-weights">
+  <link rel="stylesheet" href="asset/memory-rounds.css?v=toy-room-contrast">
+  <link rel="stylesheet" href="asset/how-it-works.css?v=three-memory-viewpoints">
+  <link rel="stylesheet" href="asset/table1-comparison.css?v=scene-tabs">
+  <link rel="stylesheet" href="asset/paper-theme.css?v=scene-view-tabs">
+  <link rel="stylesheet" href="asset/panorama-overview.css?v=how-headings">
+  <script src="asset/homepage.js?v=lavender-camera-track" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="paper-nav">
+    <a class="paper-brand" href="#overview" aria-label="GenFusion360 home"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="7"/><ellipse cx="16" cy="16" rx="7" ry="13"/><path d="M3 16h26"/></svg><span class="project-wordmark">GenFusion<span class="project-wordmark-angle">360</span></span></a>
+    <nav id="paper-contents" aria-label="Paper contents">
+      <a href="#abstract">Overview</a>
+      <a href="#worlds">Scene generation</a>
+      <a href="#memory">Panoramic memory</a>
+      <a href="#table1-comparison">Results</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="overview" class="paper-hero" aria-labelledby="hero-title">
+      <div class="hero-tour">
+        <video id="hero-tour-video" width="960" height="480" muted playsinline loop controls preload="auto"
+               poster="asset/hero-worlds/20261123-192350-de95b8/point-cloud.jpg?v=soft-splats"
+               aria-label="Soft, colored points ripple across a living room and resolve into a camera tour from the same viewpoint.">
+          <source src="asset/hero-worlds/20261123-192350-de95b8/point-cloud-tour.webm?v=soft-splats-400k" type="video/webm">
+        </video>
+      </div>
+      <div class="paper-hero-copy">
+        <div class="hero-brand">
+          <div class="project-mark" aria-hidden="true"><svg viewBox="0 0 80 80"><ellipse cx="40" cy="40" rx="35" ry="19"/><ellipse cx="40" cy="40" rx="19" ry="35"/><path d="M5 40h70"/><circle cx="67" cy="28" r="5"/></svg></div>
+          <p class="project-name"><span class="project-wordmark">GenFusion<span class="project-wordmark-angle">360</span></span></p>
+        </div>
+        <h1 id="hero-title">Imagine a World with an <em>Evolving Panoramic Memory</em></h1>
+        <p class="project-authors">
+          <span><a href="https://sibowu.com/" target="_blank" rel="noopener" aria-describedby="westlake">Sibo Wu</a><sup>1</sup></span>
+          <span><a href="https://hbb1.github.io/" target="_blank" rel="noopener" aria-describedby="hku">Binbin Huang</a><sup>2</sup></span>
+          <span><a href="https://shenhanqian.github.io/" target="_blank" rel="noopener" aria-describedby="tum">Shenhan Qian</a><sup>3</sup></span>
+          <span><a href="https://gaohchen.github.io/" target="_blank" rel="noopener" aria-describedby="westlake">Huachen Gao</a><sup>1</sup></span>
+          <span><a href="https://apchenstu.github.io/" target="_blank" rel="noopener" aria-describedby="westlake">Anpei Chen</a><sup>1</sup></span>
+        </p>
+        <p class="project-affiliations">
+          <span id="westlake"><sup>1</sup>Westlake University</span>
+          <span id="hku"><sup>2</sup>The University of Hong Kong</span>
+          <span id="tum"><sup>3</sup>Technical University of Munich</span>
+        </p>
+        <div class="paper-actions" role="list" aria-label="Project resources">
+          <div class="resource" role="listitem">
+            <img src="asset/brands/arxiv.svg" width="23" height="23" alt="arXiv">
+            <span>Paper<small>Coming soon</small></span>
+          </div>
+          <div class="resource" role="listitem">
+            <img src="asset/brands/github.svg" width="23" height="23" alt="GitHub">
+            <span>Code<small>Coming soon</small></span>
+          </div>
+          <div role="listitem">
+            <a class="resource" href="https://huggingface.co/Inception3D/GenFusion360" target="_blank" rel="noopener">
+              <img src="asset/brands/huggingface.svg" width="25" height="25" alt="">
+              <span>Model Weights<small>Hugging Face ↗</small></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <p class="paper-hero-summary">Generate explorable 3D scenes from photographs.<br>Keep their panoramic memory open to new observations, edits, and exploration.</p>
+      <div class="hero-footer">
+        <a class="hero-scroll" href="#abstract">Discover the research <span aria-hidden="true">↓</span></a>
+        <div class="hero-transport" role="group" aria-label="Scene film controls" hidden>
+          <button id="hero-tour-toggle" type="button" aria-controls="hero-tour-video" aria-label="Play scene film" title="Play scene film">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path class="hero-play" d="m7 4 9 6-9 6z"/><path class="hero-pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+          </button>
+          <input id="hero-tour-seek" type="range" min="0" max="38" value="0" step="0.1" aria-label="Seek scene film" aria-controls="hero-tour-video">
+          <button id="hero-tour-fullscreen" type="button" aria-label="View scene film fullscreen" title="View scene film fullscreen" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" stroke="currentColor" fill="none" stroke-width="1.7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="abstract" class="paper-wrap film-overview" aria-labelledby="project-film-title">
+      <div id="project-video" class="project-film">
+        <h2>
+          <span id="project-film-title">Overview</span>
+          <time datetime="PT1M44S">1:44</time>
+        </h2>
+        <video controls playsinline preload="none" width="1920" height="1080"
+               poster="asset/project-film/poster.jpg" aria-labelledby="project-film-title">
+          <source src="asset/project-film/genfusion360.mp4" type="video/mp4">
+          <source src="asset/project-film/genfusion360.webm" type="video/webm">
+          <track kind="captions" src="asset/project-film/english.vtt" srclang="en" label="English">
+          <track kind="subtitles" src="asset/project-film/chinese.vtt" srclang="zh-Hans" label="简体中文">
+          <a href="asset/project-film/genfusion360.mp4">Download the GenFusion360 project video</a>
+        </video>
+      </div>
+    </section>
+
+    <section id="worlds" class="section container" aria-labelledby="worlds-title">
+      <div class="paper-chapter-head"><div class="chapter-number"><span>01</span></div><h2 id="worlds-title">Scene generation</h2><p class="chapter-lead">A few photographs become a panoramic memory—and an explorable 3D scene.</p></div>
+      <p id="planet-status" class="sr-only" role="status">Choose a planet to enter its scene.</p>
+      <div id="scene-gallery" class="planet-gallery" role="group" aria-label="Choose a panorama planet"></div>
+      <dialog id="world-dialog" class="scene-cinema-dialog" aria-labelledby="world-name"><div id="world-cinema-body" class="scene-cinema-body">
+        <div class="cinema-dialog-heading"><div><h3 id="world-name">Explore the scene</h3><span id="world-summary"></span></div><button id="world-close" type="button">Back to planets</button></div>
+        <div class="scene-view-toolbar">
+          <div id="world-input-variants" class="scene-variant-controls" role="group" aria-label="Input views" hidden></div>
+        </div>
+        <div class="scene-viewer">
+          <div class="world-scene-navigation" role="group" aria-label="Browse scenes" hidden>
+            <button id="world-prev" class="world-scene-arrow" type="button" aria-label="Previous scene" title="Previous scene" disabled><span aria-hidden="true">‹</span></button>
+            <button id="world-next" class="world-scene-arrow" type="button" aria-label="Next scene" title="Next scene" disabled><span aria-hidden="true">›</span></button>
+          </div>
+          <div class="scene-split-layout">
+            <div class="scene-view-panel">
+              <div class="scene-view-tabs" role="tablist" aria-label="Scene view">
+                <button id="world-mode-panorama" type="button" role="tab" data-world-mode="panorama" aria-selected="true" aria-controls="world-panorama-panel">Pano</button>
+                <button id="world-mode-video" type="button" role="tab" data-world-mode="video" aria-selected="false" aria-controls="world-video-panel" tabindex="-1">NVS</button>
+              </div>
+              <div id="world-panorama-panel" class="scene-panorama-panel" role="tabpanel" aria-labelledby="world-mode-panorama">
+                <div class="scene-panorama-viewport">
+                  <canvas id="world-panorama-view" tabindex="0" aria-label="Interactive 360-degree panorama. Use the arrow keys to look around." aria-describedby="world-panorama-help" hidden></canvas>
+                  <img id="world-panorama-fallback" alt="" hidden>
+                  <p id="world-panorama-loading" class="world-loading" role="status" hidden></p>
+                  <span id="world-panorama-help" hidden>Drag to look around</span>
+                </div>
+              </div>
+              <div id="world-video-panel" class="scene-video-panel" role="tabpanel" aria-labelledby="world-mode-video" hidden>
+                <video id="world-video" playsinline muted loop preload="none" aria-label="NVS"></video>
+                <div id="world-video-loading" class="world-loading" role="status">Opening the NVS video…</div>
+              </div>
+            </div>
+            <div class="scene-spatial-panel">
+              <div class="world-stage" id="world-stage"><div id="world-viewport" aria-label="Interactive colored scene point cloud and input camera positions"></div><div id="world-panorama-markers" role="group" aria-label="Panorama camera positions"></div><div class="video-corner" id="world-stage-label">Colored points · photos · <span class="pano-legend">◎ panoramas</span></div><div id="world-loading" class="world-loading" role="status">Opening the point cloud…</div><p id="world-gesture">Drag to orbit · select a panorama marker</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="scene-input-bar">
+          <span id="world-input-label">Input photographs</span>
+          <div id="world-inputs" aria-label="Highlight an input camera"></div>
+          <div class="scene-viewpoint-bar">
+            <span>Viewpoint</span>
+            <div id="world-viewpoints" role="group" aria-label="Panorama viewpoints"></div>
+          </div>
+        </div>
+        <div class="film-controls"><div><button type="button" id="world-play" aria-pressed="true" hidden>Pause video</button><button type="button" id="world-replay" hidden>Replay video</button><button type="button" id="world-reset">Reset view</button><button type="button" id="world-fullscreen">Full screen</button></div></div>
+      </div></dialog>
+    </section>
+
+    <section id="memory" class="section memory-section" aria-labelledby="memory-title"><div class="container">
+      <span id="batched-memory" aria-hidden="true"></span>
+      <div class="paper-chapter-head"><div class="chapter-number"><span>02</span></div><h2 id="memory-title">An evolving panoramic memory</h2><p class="chapter-lead">New photographs and edits expand or revise panoramic memory, then rebuild the 3D scene.</p></div>
+      <div id="memory-story" class="memory-rounds">
+        <div class="memory-round-toolbar">
+          <div id="memory-story-cases" aria-label="Choose a scene" role="group"></div>
+        </div>
+        <div class="memory-round-card">
+          <div class="memory-round-workspace">
+            <div id="memory-round-viewport" class="memory-round-viewport">
+              <div class="memory-round-overlay">
+                <button type="button" id="memory-round-reset" disabled>Reset view</button>
+              </div>
+              <div id="memory-round-pins"></div>
+              <div id="memory-round-arrivals" aria-hidden="true"></div>
+              <button type="button" id="memory-edit-region" aria-controls="memory-edit-request" aria-expanded="false" hidden></button>
+              <aside id="memory-edit-request" aria-labelledby="memory-edit-heading" hidden>
+                <div class="memory-edit-header">
+                  <strong id="memory-edit-heading">Edit request</strong>
+                  <button type="button" id="memory-edit-apply">Show result</button>
+                </div>
+                <p id="memory-edit-text" aria-live="polite"></p>
+              </aside>
+              <p id="memory-round-loading" role="status">Loading the 3D scene…</p>
+              <p class="memory-round-gesture">Drag to orbit · Scroll or pinch to zoom</p>
+            </div>
+            <figure class="memory-round-panorama">
+              <div class="memory-round-panorama-image">
+                <img id="memory-round-image-previous" alt="" width="960" height="480" decoding="async" aria-hidden="true" hidden>
+                <img id="memory-round-image" alt="" width="960" height="480" decoding="async" hidden>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="table1-comparison" class="section container" aria-labelledby="table1-title">
+      <div class="paper-chapter-head">
+        <div class="chapter-number"><span>03</span></div>
+        <h2 id="table1-title">Sparse View Scene Generation</h2>
+      </div>
+      <div id="table1-panel" class="table1-panel" hidden>
+        <div class="table1-toolbar">
+          <span id="table1-settings-label" class="table1-settings-label">Dataset and input views</span>
+          <div class="table1-view-controls">
+            <select id="table1-camera" aria-label="Input camera for all six point clouds" disabled></select>
+          </div>
+          <div id="table1-settings" class="table1-tabs" role="tablist" aria-labelledby="table1-settings-label"></div>
+        </div>
+        <div id="table1-results" role="tabpanel">
+          <p class="table1-help" id="table1-help">Choose an input camera to align all six panels. Drag or use the arrow keys to look around.</p>
+          <div class="table1-grid" id="table1-grid" aria-label="Six aligned point clouds"></div>
+          <p class="table1-footer">Each cloud contains 100,000 points at the same scale. GenFusion360 samples the Gaussian centers reconstructed from all generated panoramas. The other methods back-project depth from perspective views.</p>
+        </div>
+      </div>
+      <p id="table1-status" role="status"></p>
+      <section id="single-panorama" class="paper-subsection" aria-labelledby="single-panorama-title">
+        <h3 id="single-panorama-title">Scene generation from a single panorama</h3>
+        <div class="table1-panel">
+          <div class="table1-toolbar">
+            <span id="panorama-scenes-label" class="table1-settings-label">Scene</span>
+            <div class="table1-tabs" role="tablist" aria-labelledby="panorama-scenes-label">
+              <button id="pano-scene-1" type="button" role="tab" aria-controls="panorama-result" aria-selected="true">Kitchen<small>Scene 1</small></button>
+              <button id="pano-scene-2" type="button" role="tab" aria-controls="panorama-result" aria-selected="false" tabindex="-1">Library<small>Scene 2</small></button>
+              <button id="pano-scene-3" type="button" role="tab" aria-controls="panorama-result" aria-selected="false" tabindex="-1">Living room<small>Scene 3</small></button>
+            </div>
+          </div>
+          <div id="panorama-result" role="tabpanel" aria-labelledby="pano-scene-1">
+            <video controls muted loop playsinline preload="none" width="1920" height="1080"
+                   poster="asset/table1-comparison/single-panorama-1.jpg"
+                   aria-label="OmniRoam, Matrix-3D, PanoWorld and GenFusion360">
+              <source src="asset/table1-comparison/single-panorama-1.mp4" type='video/mp4; codecs="avc1.640028"'>
+              <source src="asset/table1-comparison/single-panorama-1.webm" type='video/webm; codecs="vp9"'>
+              <a href="asset/table1-comparison/single-panorama-1.mp4">Download the comparison video</a>
+            </video>
+          </div>
+        </div>
+      </section>
+      <script>
+        (() => {
+          const section = document.getElementById('single-panorama');
+          const video = section.querySelector('video');
+          const tabs = [...section.querySelectorAll('[role="tab"]')];
+          const result = document.getElementById('panorama-result');
+          let resume = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          function selectScene(index) {
+            const selected = tabs[index];
+            if (selected.getAttribute('aria-selected') === 'true') return;
+            tabs.forEach(tab => {
+              tab.setAttribute('aria-selected', String(tab === selected));
+              tab.tabIndex = tab === selected ? 0 : -1;
+            });
+            result.setAttribute('aria-labelledby', selected.id);
+            const path = 'asset/table1-comparison/single-panorama-' + (index + 1);
+            video.poster = path + '.jpg';
+            video.querySelector('source[type^="video/mp4"]').src = path + '.mp4';
+            video.querySelector('source[type^="video/webm"]').src = path + '.webm';
+            video.querySelector('a').href = path + '.mp4';
+            video.load();
+            resume = false;
+            video.play().catch(() => {});
+          }
+
+          tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectScene(index));
+            tab.addEventListener('keydown', event => {
+              const next = {
+                ArrowLeft: (index + tabs.length - 1) % tabs.length,
+                ArrowRight: (index + 1) % tabs.length,
+                Home: 0,
+                End: tabs.length - 1
+              }[event.key];
+              if (next === undefined) return;
+              event.preventDefault();
+              tabs[next].focus();
+              selectScene(next);
+            });
+          });
+          // The point clouds above the video expand after the initial anchor jump.
+          const panel = document.getElementById('table1-panel');
+          if (location.hash === '#single-panorama' && panel.hidden) {
+            const adjust = new MutationObserver(() => {
+              adjust.disconnect();
+              if (location.hash === '#single-panorama') section.scrollIntoView();
+            });
+            adjust.observe(panel, { attributeFilter: ['hidden'] });
+          }
+          if (!('IntersectionObserver' in window)) return;
+          const observer = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio >= 0.35) {
+              if (resume) video.play().catch(() => {});
+              resume = false;
+            } else if (!video.paused && !document.pictureInPictureElement) {
+              video.pause();
+              resume = true;
+            }
+          }, { threshold: 0.35 });
+          observer.observe(video);
+        })();
+      </script>
+    </section>
+
+    <section id="how-it-works" class="section container how-it-works" style="margin-top:0" aria-labelledby="how-title">
+      <div class="paper-chapter-head"><div class="chapter-number"><span>04</span></div><h2 id="how-title">How it works</h2></div>
+      <section id="why-panoramas" class="pano-overview" aria-labelledby="viewpoints-title">
+        <h3 id="viewpoints-title" class="chapter-lead">Why a few 360° viewpoints?</h3>
+        <p class="pano-overview-lead">A panorama sees in every direction from one point.<br>
+          Adding another camera center reveals hidden surfaces and provides parallax for 3D reconstruction.</p>
+        <div class="pano-overview-grid">
+          <figure class="pano-overview-film">
+            <video id="pano-coverage-video" autoplay loop controls muted playsinline width="1120" height="700"
+                   poster="asset/overview-motivation/panorama-coverage.jpg?v=four"
+                   aria-label="Point-cloud coverage as four panoramic viewpoints are added">
+              <source src="asset/overview-motivation/panorama-coverage.webm?v=four" type="video/webm">
+            </video>
+            <div class="pano-coverage-readout" id="pano-coverage-readout">
+              <div class="pano-coverage-heading">
+                <span id="pano-coverage-label" title="Fraction of 5 cm surface voxels in a 16-view RGB-D reference.">Scene coverage</span>
+                <span id="pano-coverage-count">0 / 4 panoramas</span>
+                <strong id="pano-coverage-percent" aria-hidden="true">0%</strong>
+              </div>
+              <meter id="pano-coverage-meter" min="0" max="100" value="0"
+                     aria-labelledby="pano-coverage-label" aria-describedby="pano-coverage-count"></meter>
+            </div>
+          </figure>
+          <figure class="pano-overview-psnr" aria-labelledby="pano-psnr-title">
+            <h4 id="pano-psnr-title">Reconstruction quality by input count</h4>
+            <div class="pano-psnr-legend" aria-hidden="true">
+              <span class="legend-panoramas">Panoramas</span>
+              <span class="legend-perspectives">Perspective views</span>
+            </div>
+            <svg id="pano-psnr-chart" viewBox="0 0 400 240" role="img" aria-labelledby="pano-psnr-plot-title pano-psnr-description">
+              <title id="pano-psnr-plot-title">PSNR by number of input views</title>
+              <desc id="pano-psnr-description"></desc>
+            </svg>
+            <figcaption class="pano-psnr-summary">
+              <strong>+2.31 dB at equal patch tokens</strong>
+              <span>8 panoramas vs. 16 perspective views.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <h3 class="chapter-lead">One scene, from observations to an evolving world.</h3>
+      <div class="how-tabs" role="tablist" aria-label="How GenFusion360 works">
+        <button id="how-tab-0" type="button" role="tab" aria-selected="true" aria-controls="how-panel" data-how-step="0"><span>Step 1</span><strong>Compact panoramic memory</strong><small>Start from photographs. Complete the unseen.</small></button>
+        <button id="how-tab-1" type="button" role="tab" aria-selected="false" aria-controls="how-panel" tabindex="-1" data-how-step="1"><span>Step 2</span><strong>Joint revision and expansion</strong><small>Add observations. Revise and extend the memory.</small></button>
+        <button id="how-tab-2" type="button" role="tab" aria-selected="false" aria-controls="how-panel" tabindex="-1" data-how-step="2"><span>Step 3</span><strong>A two-model loop</strong><small>Reconstruct the scene. Keep exploring.</small></button>
+      </div>
+      <div id="how-panel" class="how-panel" role="tabpanel" aria-labelledby="how-tab-0">
+        <div class="how-panel-heading"><div><span id="how-example">New York</span><h4 id="how-step-title">Photographs become panoramic memory.</h4></div><span id="how-round">Round 1</span></div>
+        <div id="how-demo" class="how-demo" data-step="0"><p id="how-loading" role="status">Loading the example…</p></div>
+        <div class="how-caption"><p id="how-caption">The same scene follows all three steps.</p><div><button id="how-play" type="button" aria-pressed="true">Pause</button><button id="how-replay" type="button">Replay step</button></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="paper-footer paper-wrap"><div><a class="paper-brand" href="#overview">GenFusion360</a><p>Imagine a World with an Evolving Panoramic Memory</p></div></footer>
+  <noscript><p class="noscript">Enable JavaScript to choose a panorama planet and play the scene films.</p></noscript>
+</body>
+</html>
