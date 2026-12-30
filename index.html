@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="asset/memory-rounds.css?v=toy-room-contrast">
   <link rel="stylesheet" href="asset/how-it-works.css?v=three-memory-viewpoints">
   <link rel="stylesheet" href="asset/table1-comparison.css?v=scene-tabs">
-  <link rel="stylesheet" href="asset/paper-theme.css?v=scene-view-tabs">
+  <link rel="stylesheet" href="asset/paper-theme.css?v=citation">
   <link rel="stylesheet" href="asset/panorama-overview.css?v=how-headings">
   <script src="asset/homepage.js?v=lavender-camera-track" defer></script>
 </head>
@@ -61,9 +61,11 @@
           <span id="tum"><sup>3</sup>Technical University of Munich</span>
         </p>
         <div class="paper-actions" role="list" aria-label="Project resources">
-          <div class="resource" role="listitem">
-            <img src="asset/brands/arxiv.svg" width="23" height="23" alt="arXiv">
-            <span>Paper<small>Coming soon</small></span>
+          <div role="listitem">
+            <a class="resource" href="https://arxiv.org/pdf/2612.47188" target="_blank" rel="noopener">
+              <img src="asset/brands/arxiv.svg" width="23" height="23" alt="">
+              <span>Paper<small>arXiv PDF ↗</small></span>
+            </a>
           </div>
           <div class="resource" role="listitem">
             <img src="asset/brands/github.svg" width="23" height="23" alt="GitHub">
@@ -354,7 +356,43 @@
         <div class="how-caption"><p id="how-caption">The same scene follows all three steps.</p><div><button id="how-play" type="button" aria-pressed="true">Pause</button><button id="how-replay" type="button">Replay step</button></div></div>
       </div>
     </section>
+
+    <section id="citation" class="section paper-wrap" aria-labelledby="citation-title">
+      <div class="paper-chapter-head">
+        <div class="chapter-number"><span>05</span></div>
+        <div class="citation-heading">
+          <h2 id="citation-title">Citation</h2>
+          <button type="button" id="copy-bibtex" aria-live="polite" hidden>Copy BibTeX</button>
+        </div>
+      </div>
+      <pre><code id="bibtex">@misc{wu2026imagineworldevolvingpanoramic,
+  title         = {Imagine a World with an Evolving Panoramic Memory},
+  author        = {Sibo Wu and Binbin Huang and Shenhan Qian and Huachen Gao and Anpei Chen},
+  year          = {2026},
+  eprint        = {2612.47188},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.47188}
+}</code></pre>
+    </section>
   </main>
+  <script>
+    const copyButton = document.getElementById('copy-bibtex');
+    const bibtex = document.getElementById('bibtex');
+    let resetLabel;
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(bibtex.textContent);
+        copyButton.textContent = 'Copied!';
+      } catch {
+        window.getSelection().selectAllChildren(bibtex);
+        copyButton.textContent = 'Copy manually';
+      }
+      clearTimeout(resetLabel);
+      resetLabel = setTimeout(() => { copyButton.textContent = 'Copy BibTeX'; }, 2500);
+    });
+  </script>
   <footer class="paper-footer paper-wrap"><div><a class="paper-brand" href="#overview">GenFusion360</a><p>Imagine a World with an Evolving Panoramic Memory</p></div></footer>
   <noscript><p class="noscript">Enable JavaScript to choose a panorama planet and play the scene films.</p></noscript>
 </body>

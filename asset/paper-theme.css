@@ -180,3 +180,28 @@
 }
 .table1-grid figcaption { background: var(--surface-subtle); border-color: var(--line); color: var(--ink); }
 .table1-grid .table1-ours figcaption { background: var(--accent-soft); color: var(--accent-ink); }
+
+#citation .paper-chapter-head { max-width: none; margin-bottom: 20px; }
+.citation-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.citation-heading h2 { margin: 0; }
+#copy-bibtex {
+  padding: 10px 16px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 550;
+}
+#copy-bibtex:is(:hover, :focus-visible) { background: var(--accent-hover); }
+#citation pre {
+  margin: 0;
+  padding: clamp(16px, 2.5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  font-size: clamp(12px, 1.2vw, 15px);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
